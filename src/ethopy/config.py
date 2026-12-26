@@ -3,7 +3,7 @@
 Provides a straightforward way to load, access, and save configuration settings
 while maintaining compatibility with the original configuration structure.
 """
-
+import os
 import json
 import logging
 from pathlib import Path
@@ -13,7 +13,7 @@ from typing import Any, Dict, Optional, Union
 class ConfigurationManager:
     """Configuration manager for ethopy package settings."""
 
-    DEFAULT_FILE = Path.home() / ".ethopy" / "local_conf.json"
+    DEFAULT_FILE = Path.home() / ".ethopy" / "local_conf_docker.json"
     DEFAULT_FILE.parent.mkdir(parents=True, exist_ok=True)
 
     def __init__(self, config_file: Optional[Union[str, Path]] = None):
@@ -21,8 +21,8 @@ class ConfigurationManager:
 
         Args:
             config_file: Optional path to config file. If not provided,
-                        uses ~/.ethopy/local_conf.json
-
+                        uses ~/.ethopy/local_conf_docker.json
+                        
         """
         self.logging = logging.getLogger(__name__)
         self._config: Dict[str, Any] = {}
@@ -31,7 +31,7 @@ class ConfigurationManager:
         self.config_file = (
             Path(config_file)
             if config_file
-            else Path.home() / ".ethopy" / "local_conf.json"
+            else Path.home() / ".ethopy" / "local_conf_docker.json"
         )
         self.config_file.parent.mkdir(parents=True, exist_ok=True)
 
@@ -46,9 +46,9 @@ class ConfigurationManager:
         defaults = {
             "dj_local_conf": {
                 "database.host": "127.0.0.1",
-                "database.user": "root",
+                "database.user": "anastasios",
                 "database.password": "",
-                "database.port": 3306,
+                "database.port": 3307,
                 "database.reconnect": True,
                 "database.use_tls": False,
                 "datajoint.loglevel": "WARNING",
@@ -130,13 +130,26 @@ class ConfigurationManager:
             self.logging.info("No configuration file found, using defaults")
             self._config = {}
 
+    # def save(self) -> None:
+    #     """Save current configuration to file."""
+    #     try:
+    #         if self.DEFAULT_FILE != self._config:
+    #             self.DEFAULT_FILE.write_text(json.dumps(self._config, indent=4))
+    #         self.config_file.write_text(json.dumps(self._config, indent=4))
+    #         self.logging.info(f"Saved configuration to {self.config_file}")
+    #     except Exception as e:
+    #         self.logging.error(f"Error saving config: {e}")
+    #         raise
+
     def save(self) -> None:
-        """Save current configuration to file."""
+        """Save current configuration to the active configuration file."""
         try:
-            if self.DEFAULT_FILE != self._config:
-                self.DEFAULT_FILE.write_text(json.dumps(self._config, indent=4))
-            self.config_file.write_text(json.dumps(self._config, indent=4))
-            self.logging.info(f"Saved configuration to {self.config_file}")
+            self.config_file.write_text(
+                json.dumps(self._config, indent=4)
+                )
+            self.logging.info(
+                f"Saved configuration to {self.config_file}"
+                )
         except Exception as e:
             self.logging.error(f"Error saving config: {e}")
             raise

@@ -51,3 +51,7 @@ def run(task: Optional[Task] = None) -> None:
         logger.cleanup()
 
     sys.exit(0)
+
+if __name__ == "__main__":
+
+    run()

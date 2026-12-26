@@ -22,6 +22,8 @@ key = {
     "flatness_correction": 1,  # adjustment of spatiotemporal frequencies based on animal distance
     "duration": 5000,
     "difficulty": 1,
+    "init_ready"    : 50,
+    "trial_ready"   : 150,
     "trial_duration": 5000,
     "intertrial_duration": 0,
     "reward_amount": 8,
@@ -31,17 +33,32 @@ key = {
 repeat_n = 1
 conditions = []
 
-ports = {1: 0,
-         2: 90}
+ports = {
+    1: 0,
+    2: 90
+    }
 
-block = exp.Block(difficulty=1, next_up=1, next_down=1, trial_selection='staircase', metric='dprime', stair_up=1, stair_down=0.5)
+block = exp.Block(
+    difficulty=1, 
+    next_up=1, 
+    next_down=1, 
+    trial_selection='staircase', 
+    metric='dprime', 
+    stair_up=1, 
+    stair_down=0.5
+    )
 
 for port in ports:
-    conditions += exp.make_conditions(stim_class=Grating(), conditions={**block.dict(),
-                                                                        **key,
-                                                                        'theta'        : ports[port],
-                                                                        'reward_port'  : port,
-                                                                        'response_port': port})
+    conditions += exp.make_conditions(
+        stim_class=Grating(), 
+        conditions={
+            **block.dict(),
+            **key,
+            'theta'        : ports[port],
+            'reward_port'  : port,
+            'response_port': port
+            }
+            )
 
 # run experiments
 exp.push_conditions(conditions)

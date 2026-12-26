@@ -32,6 +32,7 @@ __version__ = "0.0.8.9"
 environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
 
 # read the local_conf file
+# local_conf = ConfigurationManager()
 local_conf = ConfigurationManager()
 
 # set the datajoint parameters
